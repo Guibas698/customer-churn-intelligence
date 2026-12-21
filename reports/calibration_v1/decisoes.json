@@ -1,0 +1,152 @@
+{
+  "ambiente": {
+    "lightgbm": "4.6.0",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "seaborn": "0.13.2"
+  },
+  "arredondamento": "floor",
+  "brier_constante": 0.13513195258437594,
+  "capacidades_pct": [
+    5,
+    10,
+    20
+  ],
+  "clip": 1e-07,
+  "configuracoes": {
+    "LightGBM": {
+      "candidato": 5,
+      "cenario": "A",
+      "parametros": {
+        "deterministic": true,
+        "force_col_wise": true,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_samples": 50,
+        "n_estimators": 140,
+        "n_jobs": 2,
+        "num_leaves": 15,
+        "verbosity": -1
+      }
+    },
+    "Logistica": {
+      "candidato": 3,
+      "cenario": "E",
+      "parametros": {
+        "C": 0.1,
+        "max_iter": 3000,
+        "solver": "lbfgs"
+      }
+    },
+    "RandomForest": {
+      "candidato": 6,
+      "cenario": "A",
+      "parametros": {
+        "max_depth": null,
+        "max_features": 0.6,
+        "min_samples_leaf": 1,
+        "n_estimators": 150,
+        "n_jobs": 2
+      }
+    }
+  },
+  "controle_brier": {
+    "LightGBM": [
+      0.05559362584326401,
+      0.03601831299957723,
+      0.04703901770384922,
+      0.030720791197098012,
+      0.03842970988648158
+    ],
+    "Logistica": [
+      0.08109684421792662,
+      0.053457731169583474,
+      0.08610901718198384,
+      0.051790053783429386,
+      0.06590843495815348
+    ],
+    "RandomForest": [
+      0.06249334873192635,
+      0.04068410016705402,
+      0.05305348634277401,
+      0.03694724330980558,
+      0.04782455600298615
+    ]
+  },
+  "dispositivo": "CPU",
+  "dobras": [
+    "0299787613b2cdea9ae1612add21cdf1b28d4f0875c37e40c55cb077c9d34f64",
+    "b1dfe0559ee34bdfb5ef6e89174e1d66998c7fdea3d60fd934969bd3579f4871",
+    "0a6dcc824470a1317b9d7c970d28a5b7477b801eaf3258a1f8dc5c54b039bdf5",
+    "fd9c5be7869b168b01aa50320d9586d27bb648d3aea5704744e89fc80600f384",
+    "13ebf25dd70f24f937eeb7ce7896e3f95397d0349bbd3144d18cbc3d23f792fd"
+  ],
+  "fonte": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "hash_selecao_04": "547702262d721d13e17197c031ab3633b67d3b9cc5094ea9576c9f941d2035ed",
+  "modelos": {
+    "LightGBM": {
+      "brier": 0.055051478723416924,
+      "hash_original": "c7a90601a315e111adf571615ef224eeb3e8ab0d5e327ff84a35264708b180ad",
+      "limiares": {
+        "max_f1": 0.3797749533335384,
+        "padrao": 0.5,
+        "recall_80": 0.42672219831037994
+      },
+      "sigmoide": {
+        "a": 0.8895367119887443,
+        "b": 0.22178076494001014
+      },
+      "versao": "sigmoide"
+    },
+    "Logistica": {
+      "brier": 0.07788971143816907,
+      "hash_original": "de4c609dacff09fb047d910c6ebf8be735df372b58c0993f31f860f440cbde7d",
+      "limiares": {
+        "max_f1": 0.4400512510110227,
+        "padrao": 0.5,
+        "recall_80": 0.1311159973982059
+      },
+      "sigmoide": {
+        "a": 1.0776469971114444,
+        "b": 0.10531839792054136
+      },
+      "versao": "original"
+    },
+    "RandomForest": {
+      "brier": 0.055735846122915454,
+      "hash_original": "dd118842f490e553935a6c498c2f97887c0cd552467bf7f74289dd32c3218e68",
+      "limiares": {
+        "max_f1": 0.22666666666666666,
+        "padrao": 0.5,
+        "recall_80": 0.3466666666666667
+      },
+      "sigmoide": {
+        "a": 1.1327707969933722,
+        "b": 0.13709797593665773
+      },
+      "versao": "original"
+    }
+  },
+  "n_treino": 1886,
+  "n_validacao": 621,
+  "ordem": "round(p,12) decrescente; desempate default_rng(seed).permutation(n) crescente",
+  "particoes": {
+    "teste": "375943563b4a9570abf3c74d363a7a05a70bf867159a34cf4fb13fbd11e8461b",
+    "treino": "a6294aa8e723f905254e7db62cfca36b5e2d2a6d00225499ba20b2020bb7ec2b",
+    "validacao": "6c2f0ff1b9ad7743efdd0886f00d61fe028241ce212d948ad8ade33b1c6cb449"
+  },
+  "prevalencia_validacao": 0.1610305958132045,
+  "principal": "max_f1",
+  "python": "3.13.18",
+  "ranking": [
+    "LightGBM",
+    "RandomForest",
+    "Logistica"
+  ],
+  "regra": "p >= limiar",
+  "seed": 42,
+  "versao": "v1"
+}

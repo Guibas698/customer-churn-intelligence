@@ -2,15 +2,53 @@
 
 Quais clientes de uma operadora de telecomunicações apresentam maior probabilidade de cancelamento ao fim de 12 meses, com base no comportamento dos primeiros nove? O projeto investiga a qualidade das probabilidades e a cobertura alcançada com uma capacidade limitada de atendimento.
 
-## 05 · Calibração e priorização de contatos
+## 06 · Avaliação final no Colab
 
-[![Abrir validação no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/05_calibration_thresholds.ipynb) · [Código](05_calibration_thresholds.ipynb)
+[![Abrir avaliação no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/06_final_evaluation.ipynb) · [Código](06_final_evaluation.ipynb)
 
-Execute apenas o notebook 05 em uma sessão CPU, selecione **Executar tudo** e autorize o Drive. A etapa usa os parâmetros selecionados e confere o Brier de cada dobra antes de comparar probabilidades originais e calibradas nos 621 clientes de validação. A escolha principal será pelo menor Brier na validação. O teste de 643 clientes permanece reservado.
+Abra somente o notebook 06 em uma nova sessão CPU, selecione **Executar tudo** e autorize o Drive. O notebook confere a reprodução das decisões da validação antes de avaliar os 643 clientes do teste. A interpretação usa apenas a validação. Os exemplos individuais estão desativados por padrão. A execução final está pendente.
 
-Os limiares de F1 máximo, recall de 80% e referência de 0,50 serão comparados com campanhas de capacidade fixa. Para 5%, 10% e 20% da validação, os limites são 31, 62 e 124 contatos. A ordenação usa probabilidade decrescente e desempate reprodutível independente do alvo. Os resultados estão pendentes.
+Em caso de queda, repita na mesma versão e ambiente. Os ajustes de verificação são refeitos. O Drive preserva a inferência, os relatórios e os blocos de 100 réplicas do bootstrap. Compartilhe apenas **Meu Drive/CustomerChurnIntelligence/06_final_evaluation/v1/final_evaluation_v1.zip**. Mantenha as previsões individuais na pasta privada.
 
-Em caso de queda, execute tudo na mesma versão e ambiente. Mantenha os checkpoints individuais privados. Compartilhe apenas **Meu Drive/CustomerChurnIntelligence/05_calibration/v1/calibration_v1.zip**.
+## 05 · Qual modelo prioriza melhor os clientes em risco?
+
+[![Abrir validação no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/05_calibration_thresholds.ipynb) · [Decisões congeladas](reports/calibration_v1/decisoes.json) · [Relatório](reports/calibration_v1)
+
+**O LightGBM com calibração sigmoide foi selecionado pelo menor Brier na validação.** Entre os 621 clientes, 100 cancelaram (16,10%). A previsão constante baseada na prevalência do treino obteve Brier de 0,13513. A vantagem do LightGBM sobre o Random Forest foi de 0,000684. A avaliação final usará bootstrap pareado por perfil para examinar a incerteza dessa comparação.
+
+| Modelo | Brier original | Brier sigmoide | Versão escolhida | ROC-AUC | PR-AUC | Log Loss |
+|---|---:|---:|---|---:|---:|---:|
+| LightGBM | 0,055799 | 0,055051 | Sigmoide | 0,9599 | 0,8583 | 0,1814 |
+| Random Forest | 0,055736 | 0,056265 | Original | 0,9544 | 0,8432 | 0,2289 |
+| Regressão logística | 0,077890 | 0,078458 | Original | 0,9049 | 0,7258 | 0,2573 |
+
+A sigmoide reduziu a Log Loss do Random Forest para 0,2007, mas aumentou o Brier. Mantivemos a versão original conforme o critério definido antes do experimento. A probabilidade média do LightGBM calibrado foi 15,82%. Na faixa de maior risco, previu em média 72,99%, enquanto 68,55% cancelaram. [Faixas de calibração](reports/calibration_v1/faixas.csv) · [Curvas](reports/calibration_v1/calibracao.png) · [Tempos de ajuste](reports/calibration_v1/tempos.csv)
+
+### Quantos cancelamentos o ranking concentra?
+
+| Capacidade | Contatos | Cancelamentos identificados | Precisão | Cobertura | Lift |
+|---|---:|---:|---:|---:|---:|
+| 5% | 31 | 31 | 100,00% | 31% | 6,21× |
+| 10% | 62 | 56 | 90,32% | 56% | 5,61× |
+| 20% | 124 | 85 | 68,55% | 85% | 4,26× |
+
+Com 62 contatos, o LightGBM concentrou 56 cancelamentos, frente a cerca de 10 esperados por seleção aleatória. Ao dobrar a capacidade, os 62 contatos adicionais incluíram 29 cancelamentos. Os 31 acertos em 31 no primeiro segmento são uma observação de uma amostra pequena. Nenhuma dessas contagens estima cancelamentos evitados por uma campanha.
+
+![Ganhos acumulados e Lift das três famílias na validação](reports/calibration_v1/retencao.png)
+
+### Limiares fixos do LightGBM
+
+| Regra | Limiar | Alertas | Precisão | Recall | F1 | Falsos positivos | Casos perdidos |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Padrão | 0,5000 | 96 | 73,96% | 71% | 0,7245 | 25 | 29 |
+| F1 máximo | 0,3798 | 112 | 74,11% | 83% | 0,7830 | 29 | 17 |
+| Meta de 80% de recall | 0,4267 | 107 | 74,77% | 80% | 0,7729 | 27 | 20 |
+
+Reduzir o limiar de 0,50 para o corte de F1 máximo acrescentou 16 alertas, dos quais 12 eram cancelamentos e quatro eram falsos positivos. A seleção de limiares e versões nesta amostra pode favorecer as métricas observadas. Os cortes completos seguirão fixos no teste. Para campanhas de capacidade limitada, a regra seleciona os primeiros 5%, 10% ou 20% do ranking, arredondando para baixo e desempatando com semente 42.
+
+[Todos os cenários](reports/calibration_v1/cenarios.csv) · [Top-K das três famílias](reports/calibration_v1/top_k.csv) · [Decis de risco](reports/calibration_v1/decis.csv) · [Curvas de limiares](reports/calibration_v1/limiares.png)
+
+
 
 ## 04 · O que a otimização acrescentou?
 
@@ -122,8 +160,8 @@ No treino houve **293 cancelamentos (15,54%)** e 1.593 clientes sem cancelamento
 | 02 · EDA | Como utilização, reclamações e planos se associam ao churn? | Concluída |
 | 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Concluída |
 | 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Concluída |
-| 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Notebook publicado |
-| 06 · Avaliação | Qual é o desempenho fora do desenvolvimento e sua incerteza? | Planejada |
+| 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Concluída |
+| 06 · Avaliação | Qual é o desempenho fora do desenvolvimento e sua incerteza? | Notebook publicado |
 
 ## Fonte e limites
 

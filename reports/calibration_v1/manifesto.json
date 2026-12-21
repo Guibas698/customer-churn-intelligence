@@ -1,0 +1,83 @@
+{
+  "ambiente": {
+    "lightgbm": "4.6.0",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "seaborn": "0.13.2"
+  },
+  "arquivos": {
+    "calibracao.csv": "5a7f0db58bb86d7aec256f7386fa42563f7eaa4ab194f28a4d571d00f4d3a799",
+    "calibracao.png": "555c6db21e7e89956928962722be480cdee71f41d34727901386501538536e97",
+    "cenarios.csv": "677ac680e02accc8a8e5d045cbce99ba0f7eb2c859e7e9bcc9c10381d2632d83",
+    "curvas.csv": "e7ea5a0ca9627f9f514b046dbc615a33e17c858c1a615ee7ce5c2599d2c3fe2b",
+    "decis.csv": "1d96e24b9810c899ac46f7866caee080d5ac2045f0b4aefe93894e939d4b6130",
+    "decisoes.json": "efc16687ce1387597a500186a3b246a581fb6ea15931b5141aa5fb99cf304d1d",
+    "faixas.csv": "ab2cdba49dd17acc598956919651ae491de855711d77c745405244e4796c77a1",
+    "ganhos.csv": "f44f376b6f230216b9d27d77bb6d230d6aec44c3310985876d7cea0843b7e714",
+    "limiares.png": "b1d39af32812e50c9a17645a5a77564320e21482f4327b9fa7814614cf487704",
+    "retencao.png": "ccf1e65448cfa035bf456b696c0bcda981a4062685b6a2dbfe8358f574116d00",
+    "tempos.csv": "82b4dffab8f734a07620f5d79de5caa99f41f16a2e88dfd48a94b94713207262",
+    "top_k.csv": "c8eefea2c443467dc7ba6a9e597fc12fc8514bee5a4128a519b6f349eec9f89f"
+  },
+  "clip": 1e-07,
+  "configuracoes": {
+    "LightGBM": {
+      "candidato": 5,
+      "cenario": "A",
+      "parametros": {
+        "deterministic": true,
+        "force_col_wise": true,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_samples": 50,
+        "n_estimators": 140,
+        "n_jobs": 2,
+        "num_leaves": 15,
+        "verbosity": -1
+      }
+    },
+    "Logistica": {
+      "candidato": 3,
+      "cenario": "E",
+      "parametros": {
+        "C": 0.1,
+        "max_iter": 3000,
+        "solver": "lbfgs"
+      }
+    },
+    "RandomForest": {
+      "candidato": 6,
+      "cenario": "A",
+      "parametros": {
+        "max_depth": null,
+        "max_features": 0.6,
+        "min_samples_leaf": 1,
+        "n_estimators": 150,
+        "n_jobs": 2
+      }
+    }
+  },
+  "dispositivo": "CPU",
+  "dobras": [
+    "0299787613b2cdea9ae1612add21cdf1b28d4f0875c37e40c55cb077c9d34f64",
+    "b1dfe0559ee34bdfb5ef6e89174e1d66998c7fdea3d60fd934969bd3579f4871",
+    "0a6dcc824470a1317b9d7c970d28a5b7477b801eaf3258a1f8dc5c54b039bdf5",
+    "fd9c5be7869b168b01aa50320d9586d27bb648d3aea5704744e89fc80600f384",
+    "13ebf25dd70f24f937eeb7ce7896e3f95397d0349bbd3144d18cbc3d23f792fd"
+  ],
+  "fonte": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "hash_selecao_04": "547702262d721d13e17197c031ab3633b67d3b9cc5094ea9576c9f941d2035ed",
+  "n_treino": 1886,
+  "n_validacao": 621,
+  "particoes": {
+    "teste": "375943563b4a9570abf3c74d363a7a05a70bf867159a34cf4fb13fbd11e8461b",
+    "treino": "a6294aa8e723f905254e7db62cfca36b5e2d2a6d00225499ba20b2020bb7ec2b",
+    "validacao": "6c2f0ff1b9ad7743efdd0886f00d61fe028241ce212d948ad8ade33b1c6cb449"
+  },
+  "python": "3.13.18",
+  "seed": 42,
+  "versao": "v1"
+}
