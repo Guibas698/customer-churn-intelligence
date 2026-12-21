@@ -2,13 +2,37 @@
 
 Quais clientes de uma operadora de telecomunicações apresentam maior probabilidade de cancelamento ao fim de 12 meses, com base no comportamento dos primeiros nove? O projeto investiga a qualidade das probabilidades e a cobertura alcançada com uma capacidade limitada de atendimento.
 
-## 04 · Otimização em CPU
+## 05 · Calibração e priorização de contatos
 
-[![Abrir modelagem no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/04_modeling.ipynb) · [Código](04_modeling.ipynb)
+[![Abrir validação no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/05_calibration_thresholds.ipynb) · [Código](05_calibration_thresholds.ipynb)
 
-Abra apenas o notebook 04 em uma sessão CPU, clique em **Executar tudo** e autorize o Drive. Ele recupera o treino e confere os hashes das cinco dobras. Se a sessão cair, execute tudo novamente na mesma versão e ambiente. O arquivo de revisão fica em **Meu Drive/CustomerChurnIntelligence/04_modeling/v1/modeling_v1.zip**.
+Execute apenas o notebook 05 em uma sessão CPU, selecione **Executar tudo** e autorize o Drive. A etapa usa os parâmetros selecionados e confere o Brier de cada dobra antes de comparar probabilidades originais e calibradas nos 621 clientes de validação. A escolha principal será pelo menor Brier na validação. O teste de 643 clientes permanece reservado.
 
-A busca inclui cinco configurações para a regressão logística e 12 para cada modelo de árvores. Dos 145 ajustes, 15 repetem as configurações iniciais para verificar a reprodução. Selecionaremos o menor Brier médio em cada família. A escolha do modelo principal fica para a validação. Execução pendente.
+Os limiares de F1 máximo, recall de 80% e referência de 0,50 serão comparados com campanhas de capacidade fixa. Para 5%, 10% e 20% da validação, os limites são 31, 62 e 124 contatos. A ordenação usa probabilidade decrescente e desempate reprodutível independente do alvo. Os resultados estão pendentes.
+
+Em caso de queda, execute tudo na mesma versão e ambiente. Mantenha os checkpoints individuais privados. Compartilhe apenas **Meu Drive/CustomerChurnIntelligence/05_calibration/v1/calibration_v1.zip**.
+
+## 04 · O que a otimização acrescentou?
+
+[![Abrir modelagem no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/04_modeling.ipynb) · [Configurações selecionadas](reports/modeling_v1/selecionados.json) · [Relatório](reports/modeling_v1)
+
+O LightGBM apresentou o menor Brier médio nas cinco dobras do treino. O Random Forest teve a maior redução absoluta com a busca, de 0,05183 para 0,04820. Os 145 ajustes em CPU somaram **35,02 segundos** de treinamento, incluindo pré-processamento e excluindo previsão e gravação. Os 15 controles reproduziram o Brier da etapa anterior em cada dobra.
+
+| Modelo | Brier médio ± DP | ROC-AUC | PR-AUC | Log Loss | Tempo dos ajustes |
+|---|---:|---:|---:|---:|---:|
+| LightGBM | 0,04156 ± 0,00981 | 0,97932 | 0,91027 | 0,13471 | 2,85 s |
+| Random Forest | 0,04820 ± 0,01014 | 0,97299 | 0,87450 | 0,15693 | 31,71 s |
+| Regressão logística | 0,06767 ± 0,01563 | 0,93551 | 0,77665 | 0,22071 | 0,46 s |
+
+![Erro das configurações inicial e selecionada nas cinco dobras e diferenças entre ajuste e avaliação](reports/modeling_v1/comparacao.png)
+
+O Random Forest ajustou muito bem as linhas usadas para treinamento (Brier de 0,01156), mas apresentou o maior aumento de erro nas linhas reservadas de cada dobra (+0,03664). Essa diferença foi +0,02906 no LightGBM e +0,00320 na regressão. Uma diferença menor pode coexistir com erro maior fora do ajuste, como ocorreu na regressão. Os números justificam examinar a calibração na validação independente.
+
+O critério foi o menor Brier médio por família entre 29 configurações, com pesos iguais para as cinco dobras por perfil. A dispersão entre dobras não é um intervalo de confiança. Como as mesmas dobras orientaram a engenharia de atributos e a otimização, essas estimativas podem ser otimistas.
+
+[Melhores configurações](reports/modeling_v1/melhores.csv) · [Busca completa](reports/modeling_v1/resumo.csv) · [Resultados por dobra](reports/modeling_v1/dobras.csv) · [Ambiente e parâmetros](reports/modeling_v1/manifesto.json)
+
+
 
 ## 03 · O que os atributos acrescentaram?
 
@@ -97,8 +121,8 @@ No treino houve **293 cancelamentos (15,54%)** e 1.593 clientes sem cancelamento
 | 01 · Auditoria | O esquema é consistente e as partições são independentes por perfil? | Concluída |
 | 02 · EDA | Como utilização, reclamações e planos se associam ao churn? | Concluída |
 | 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Concluída |
-| 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Notebook publicado |
-| 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Planejada |
+| 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Concluída |
+| 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Notebook publicado |
 | 06 · Avaliação | Qual é o desempenho fora do desenvolvimento e sua incerteza? | Planejada |
 
 ## Fonte e limites
