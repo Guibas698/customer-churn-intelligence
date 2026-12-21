@@ -1,0 +1,53 @@
+{
+  "ambiente": {
+    "lightgbm": "4.6.0",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "seaborn": "0.13.2",
+    "shap": "0.50.0"
+  },
+  "arquivos": {
+    "LightGBM_dependencia.png": "431e5529680e7bd087e119b97080cf1bee26628836d5a062829db4c6c1163f49",
+    "LightGBM_shap.csv": "895031f0a40106312c7b20605409074ebe1c702525ef3ef44bbfb7cacd1db308",
+    "LightGBM_shap.png": "ea911f29c36eee8b9e43ef336d6942fcc84ec77ecaf45e34b022d8a148257b2a",
+    "RandomForest_dependencia.png": "97a455593dc683ff96b6b4c86370ca08680be4f49c369d8478528b160ceb9047",
+    "RandomForest_shap.csv": "d1c70806cddd8fd8c824cf778cd3261cff098d6a924791beff114b0e7a27cf16",
+    "RandomForest_shap.png": "24ee78aee5ee5956c11d9f9bcd26437beefbad9e782adbc6040d576ae0881cb5",
+    "ajustes.csv": "3460c570d24570ee2faeecf5195c6ad147fe366d79ff4bb3e16ac02e65193374",
+    "bootstrap.csv": "a4ed0c4a72a6ad5ddd3ea0807fc9792e8889ba515ad571e7ad38868251642d4f",
+    "cenarios.csv": "4a712baafed1e53c1b11c715d2f8e44000478cf69f93973a92fc6b7a3bd5ac37",
+    "coeficientes.csv": "466499d9358fd2635a6732088b3d2b9f5a8e90e504a3e5a8fa86e762e46ddb33",
+    "coeficientes.png": "0653c974c97fd14d9b26468d84ae27b18bd062ddfa44331d825cc73243582194",
+    "curvas.png": "e0f79bd8d1a9521c1910abdc23788d52e560e8db7591a1be896dab75719224da",
+    "decis.csv": "f35e9f9b40f46caae5e0d2fb7385eda67b7e43a477b7860749414a41bd083af5",
+    "faixas.csv": "484e2935905d6ce8023c82fbda0beaf0950450351ae03f1d1d1abf4793b534c8",
+    "ganhos.csv": "df701aae54b100d3edc510a68dbc4e522f5b68579e8266ee6d74f9ce9bb95510",
+    "grupos.csv": "bda4d8504d537273b772a1d5290b2285dec2977d4eda201463ec2969bc998077",
+    "matrizes.png": "641e5dcfba5669a8b8115227ea8b993d75008d6711704bb2a52e3f796ebd09a1",
+    "retencao.png": "502c3881e57e731b61430a37f96cf4d5950a9868d326823466b41115bb727838",
+    "teste.csv": "561293e154daf7bf48e3ac2ee9a8fdec5d309992e261488eae4ac2ce569b51dd",
+    "top_k.csv": "7ba4705a37e89fb55c2650efe2dd672204763a53b1e3cd89524ce11ca89106c9"
+  },
+  "fonte": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "hash_decisoes": "efc16687ce1387597a500186a3b246a581fb6ea15931b5141aa5fb99cf304d1d",
+  "n_teste": 643,
+  "particoes": {
+    "teste": "375943563b4a9570abf3c74d363a7a05a70bf867159a34cf4fb13fbd11e8461b",
+    "treino": "a6294aa8e723f905254e7db62cfca36b5e2d2a6d00225499ba20b2020bb7ec2b",
+    "validacao": "6c2f0ff1b9ad7743efdd0886f00d61fe028241ce212d948ad8ade33b1c6cb449"
+  },
+  "python": "3.13.18",
+  "ranking_validacao": [
+    "LightGBM",
+    "RandomForest",
+    "Logistica"
+  ],
+  "replicas": 2000,
+  "replicas_validas": 2000,
+  "seed": 42,
+  "unidade_bootstrap": "perfil dos nove campos conservadores",
+  "versao": "v1"
+}

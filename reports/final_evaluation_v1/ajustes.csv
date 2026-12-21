@@ -1,0 +1,4 @@
+﻿modelo,segundos_fit,verificacao
+LightGBM,0.07538290100001177,hash
+RandomForest,0.4398140079999848,hash
+Logistica,0.024986947000002147,hash
