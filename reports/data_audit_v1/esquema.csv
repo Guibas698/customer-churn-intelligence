@@ -1,0 +1,15 @@
+﻿ausentes_fonte,ausentes_treino,campo,distintos_treino,max_treino,min_treino,original,papel,revisar_treino,tipo
+0,0,call_failure,37,36.0,0.0,Call  Failure,preditor conservador,0,int64
+0,0,complains,2,1.0,0.0,Complains,preditor conservador,0,int64
+0,0,subscription_length,45,47.0,3.0,Subscription  Length,preditor conservador,0,int64
+0,0,charge_amount,11,10.0,0.0,Charge  Amount,preditor conservador,6,int64
+0,0,seconds_of_use,1235,17090.0,0.0,Seconds of Use,preditor conservador,0,int64
+0,0,frequency_of_use,233,255.0,0.0,Frequency of use,preditor conservador,0,int64
+0,0,frequency_of_sms,343,522.0,0.0,Frequency of SMS,preditor conservador,0,int64
+0,0,distinct_called_numbers,89,95.0,0.0,Distinct Called Numbers,preditor conservador,0,int64
+0,0,age_group,5,5.0,1.0,Age Group,auditoria demográfica,0,int64
+0,0,tariff_plan,2,2.0,1.0,Tariff Plan,preditor conservador,0,int64
+0,0,status,2,2.0,1.0,Status,sensibilidade a vazamento,0,int64
+0,0,age,5,55.0,15.0,Age,auditoria demográfica,0,int64
+0,0,customer_value,1619,2165.28,0.0,Customer Value,sensibilidade a vazamento,0,float64
+0,0,churn,2,1.0,0.0,Churn,alvo,0,int64

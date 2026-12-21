@@ -1,0 +1,32 @@
+{
+  "ambiente": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  },
+  "arquivos": {
+    "classes_treino.csv": "f78c1a358d5dc4d9c19f6b47a39c7f7ce8d9c7dbe2f62233a9ed40b754cf9ea5",
+    "esquema.csv": "99ccb2c044d1e21224abb379b9f7bec8708ef1bd04a47a503a9ffc66dddbac65",
+    "integridade.json": "0ce267d9743543513d037e43f543d3b637642ce47afadeb3ef8ff37642d7ba66",
+    "particoes.csv": "7c8aebd2193c20f9068a84cffbbbf0c538461699d43b052901f3759362d7a2aa"
+  },
+  "base": [
+    "call_failure",
+    "complains",
+    "subscription_length",
+    "charge_amount",
+    "seconds_of_use",
+    "frequency_of_use",
+    "frequency_of_sms",
+    "distinct_called_numbers",
+    "tariff_plan"
+  ],
+  "fonte": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "hash_fonte": "CSV original",
+  "metodo": "StratifiedGroupKFold",
+  "origem": "https://archive.ics.uci.edu/static/public/563/iranian+churn+dataset.zip",
+  "python": "3.13.18",
+  "seed": 42,
+  "segundos_resumo": 0.016490051000005224,
+  "versao": "v1"
+}
