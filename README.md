@@ -2,11 +2,50 @@
 
 Quais clientes de uma operadora de telecomunicações apresentam maior probabilidade de cancelamento ao fim de 12 meses, com base no comportamento dos primeiros nove? O projeto investiga a qualidade das probabilidades e a cobertura alcançada com uma capacidade limitada de atendimento.
 
-## 02 · Exploração do treino
+## 03 · Engenharia de atributos e investigação de vazamento
 
-[![Abrir EDA no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/02_eda.ipynb) · [Ver notebook](02_eda.ipynb)
+[![Abrir atributos no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/03_feature_engineering.ipynb) · [Código](03_feature_engineering.ipynb)
 
-Abra apenas o notebook 02 em CPU e selecione **Executar tudo**. Autorize o Drive. A EDA confere os hashes da fonte e das três partições, recupera o treino e gera o arquivo **Meu Drive/CustomerChurnIntelligence/02_eda/v1/eda_v1.zip**. Em caso de queda, repita a execução com a mesma versão. Os blocos concluídos são recuperados. A execução da EDA está pendente.
+Execute apenas o notebook 03 em CPU, autorize o Drive e escolha **Executar tudo**. Em caso de queda, repita com a mesma versão e ambiente. Cada ajuste concluído tem um checkpoint. O arquivo de revisão fica em **Meu Drive/CustomerChurnIntelligence/03_features/v1/features_v1.zip**.
+
+O experimento usa cinco dobras estratificadas por perfil nos 1.886 registros de treino. São 75 ajustes com parâmetros fixos, sem acesso às métricas de validação ou teste. A execução está pendente.
+
+| Cenário | Entradas | Finalidade |
+|---|---|---|
+| A | Nove campos conservadores | Referência |
+| B | A + Status | Sensibilidade à inatividade |
+| C | A + Customer Value | Sensibilidade ao valor calculado |
+| D | A + Status + Customer Value | Influência conjunta |
+| E | A + dez atributos derivados | Comparação de engenharia de atributos |
+
+Para cada família, E será proposto para otimização se reduzir o Brier médio e melhorar em ao menos três das cinco dobras em relação a A. Essa regra de desenvolvimento privilegia consistência e simplicidade. B, C e D são diagnósticos. A influência de uma variável no desempenho não comprova quando ela se tornou disponível.
+
+## 02 · O que distingue os clientes que cancelaram?
+
+[![Abrir EDA no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/02_eda.ipynb) · [Tabelas e gráficos](reports/eda_v1) · [Manifesto do Colab](reports/eda_v1/manifesto.json)
+
+**Reclamações concentram risco, mas têm cobertura limitada.** Entre os clientes com reclamação, 122 de 145 cancelaram. Uma estratégia restrita a esse grupo deixaria de fora 171 dos 293 cancelamentos do treino (58,36%). Esse resultado descreve a amostra e não estima quantos clientes uma intervenção conseguiria reter.
+
+| Segmento | Clientes | Cancelamentos | Taxa | IC de 95% por perfil |
+|---|---:|---:|---:|---:|
+| Com reclamação | 145 | 122 | 84,14% | 78,01% a 90,13% |
+| Sem reclamação | 1.741 | 171 | 9,82% | 7,95% a 11,69% |
+| Ativos | 1.404 | 64 | 4,56% | 3,50% a 5,62% |
+| Inativos | 482 | 229 | 47,51% | 42,00% a 52,54% |
+
+As duas comparações usam os mesmos clientes sob critérios diferentes. Os intervalos da tabela vêm de mil reamostragens por perfil dentro de cada segmento. O gráfico mostra intervalos de Wilson por linha. [Reclamações](reports/eda_v1/02_comportamento/reclamacao.csv) · [Status](reports/eda_v1/03_sensibilidade/status.csv)
+
+![Taxas de cancelamento no treino por reclamações, plano, assinatura, chamadas, SMS e falhas](reports/eda_v1/02_comportamento/comportamento.png)
+
+### Implicações para os atributos
+
+- **Status.** Entre 482 inativos, 253 não cancelaram. Outros 64 clientes ativos cancelaram. O estado de atividade não reproduz diretamente o alvo. Ainda falta confirmar o critério de inatividade e o momento da medição. [Contagens](reports/eda_v1/03_sensibilidade/status_churn.csv)
+- **Customer Value.** O valor calculado tem correlação de Spearman de 0,773 com SMS e 0,707 com duração de uso. Em cinco dos 104 perfis conservadores repetidos, o valor varia entre clientes. Sem a fórmula, a origem de toda a informação permanece incerta. [Correlações](reports/eda_v1/04_correlacoes/spearman.png) · [Redundância](reports/eda_v1/04_correlacoes/redundancia.csv)
+- **Uso.** Dos 75 clientes sem chamadas, 44 cancelaram. Há somente 28 perfis nesse grupo. Em 73 linhas, os contatos distintos excedem as chamadas. Por isso, incluímos indicadores de ausência de uso e de inconsistência, evitando interpretar contatos por chamada como diversidade. [Chamadas](reports/eda_v1/02_comportamento/chamadas.csv) · [Coerência](reports/eda_v1/01_distribuicoes/coerencia.csv)
+- **Cobrança e idade.** Os seis registros com cobrança 10 serão preservados como categoria ordinal extrema. A idade assume cinco valores em correspondência exata com as cinco faixas no treino. Reservamos ambos os campos para auditoria. [Cobrança](reports/eda_v1/03_sensibilidade/cobranca.csv) · [Idade e faixa](reports/eda_v1/03_sensibilidade/idade_faixa.csv)
+- **Plano.** Houve apenas quatro cancelamentos em 140 contratos. A estimativa de 2,86% exige cautela ao comparar com 16,55% no pré-pago. [Planos](reports/eda_v1/02_comportamento/plano.csv)
+
+
 
 ## 01 · Resultados da auditoria
 
@@ -39,8 +78,8 @@ No treino houve **293 cancelamentos (15,54%)** e 1.593 clientes sem cancelamento
 | Etapa | Pergunta | Estado |
 |---|---|---|
 | 01 · Auditoria | O esquema é consistente e as partições são independentes por perfil? | Concluída |
-| 02 · EDA | Como utilização, reclamações e planos se associam ao churn? | Notebook publicado |
-| 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Planejada |
+| 02 · EDA | Como utilização, reclamações e planos se associam ao churn? | Concluída |
+| 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Notebook publicado |
 | 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Planejada |
 | 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Planejada |
 | 06 · Avaliação | Qual é o desempenho fora do desenvolvimento e sua incerteza? | Planejada |
