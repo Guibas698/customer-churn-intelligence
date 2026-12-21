@@ -2,23 +2,40 @@
 
 Quais clientes de uma operadora de telecomunicações apresentam maior probabilidade de cancelamento ao fim de 12 meses, com base no comportamento dos primeiros nove? O projeto investiga a qualidade das probabilidades e a cobertura alcançada com uma capacidade limitada de atendimento.
 
-## 03 · Engenharia de atributos e investigação de vazamento
+## 04 · Otimização em CPU
 
-[![Abrir atributos no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/03_feature_engineering.ipynb) · [Código](03_feature_engineering.ipynb)
+[![Abrir modelagem no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/04_modeling.ipynb) · [Código](04_modeling.ipynb)
 
-Execute apenas o notebook 03 em CPU, autorize o Drive e escolha **Executar tudo**. Em caso de queda, repita com a mesma versão e ambiente. Cada ajuste concluído tem um checkpoint. O arquivo de revisão fica em **Meu Drive/CustomerChurnIntelligence/03_features/v1/features_v1.zip**.
+Abra apenas o notebook 04 em uma sessão CPU, clique em **Executar tudo** e autorize o Drive. Ele recupera o treino e confere os hashes das cinco dobras. Se a sessão cair, execute tudo novamente na mesma versão e ambiente. O arquivo de revisão fica em **Meu Drive/CustomerChurnIntelligence/04_modeling/v1/modeling_v1.zip**.
 
-O experimento usa cinco dobras estratificadas por perfil nos 1.886 registros de treino. São 75 ajustes com parâmetros fixos, sem acesso às métricas de validação ou teste. A execução está pendente.
+A busca inclui cinco configurações para a regressão logística e 12 para cada modelo de árvores. Dos 145 ajustes, 15 repetem as configurações iniciais para verificar a reprodução. Selecionaremos o menor Brier médio em cada família. A escolha do modelo principal fica para a validação. Execução pendente.
 
-| Cenário | Entradas | Finalidade |
-|---|---|---|
-| A | Nove campos conservadores | Referência |
-| B | A + Status | Sensibilidade à inatividade |
-| C | A + Customer Value | Sensibilidade ao valor calculado |
-| D | A + Status + Customer Value | Influência conjunta |
-| E | A + dez atributos derivados | Comparação de engenharia de atributos |
+## 03 · O que os atributos acrescentaram?
 
-Para cada família, E será proposto para otimização se reduzir o Brier médio e melhorar em ao menos três das cinco dobras em relação a A. Essa regra de desenvolvimento privilegia consistência e simplicidade. B, C e D são diagnósticos. A influência de uma variável no desempenho não comprova quando ela se tornou disponível.
+[![Abrir atributos no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/customer-churn-intelligence/blob/main/03_feature_engineering.ipynb) · [Relatório](reports/features_v1) · [Seleção](reports/features_v1/selecao.json)
+
+Foram 75 ajustes em CPU com parâmetros fixos, somando 12,88 segundos de treinamento. Cada cenário usou as mesmas cinco dobras estratificadas por perfil nos 1.886 clientes do treino. A tabela mostra o Brier médio com peso igual para cada dobra. Quanto menor, melhor. A referência constante baseada na prevalência de cada ajuste obteve 0,13152.
+
+| Modelo | A · Base | B · + Status | C · + Valor | D · + Ambos | E · + Derivados | Seleção |
+|---|---:|---:|---:|---:|---:|---|
+| Logística | 0,068383 | 0,067760 | 0,068505 | 0,067813 | 0,068352 | E |
+| Random Forest | 0,051834 | 0,045683 | 0,052884 | 0,046696 | 0,053914 | A |
+| LightGBM | 0,042007 | 0,037468 | 0,043468 | 0,038120 | 0,044507 | A |
+
+![Diferenças de Brier por família, cenário e dobra em relação à referência A](reports/features_v1/comparacao.png)
+
+### Decisões para a otimização
+
+- **Regressão logística** — os dez atributos derivados reduziram o erro médio em 0,000031 e melhoraram três das cinco dobras. O cenário E passou pela regra definida antes do experimento. O ganho é pequeno em relação à dispersão entre dobras e não estabelece uma vantagem consistente.
+- **Random Forest e LightGBM** — os atributos derivados elevaram o erro médio em 0,002081 e 0,002501, respectivamente. Mantivemos os nove campos originais do cenário A para ambos.
+- **Status** — sua inclusão isolada reduziu o Brier em cinco dobras no Random Forest, quatro no LightGBM e três na regressão. O efeito mostra a utilidade preditiva do campo, mas não esclarece quando o estado de inatividade foi registrado.
+- **Customer Value** — sua inclusão isolada aumentou o erro médio nas três famílias. A fórmula permanece incerta. Os cenários B, C e D ficam restritos à investigação de vazamento.
+
+O LightGBM de referência alcançou ROC-AUC média de 0,9801 e PR-AUC de 0,9060 sem os campos suspeitos. As dobras tiveram de 44 a 75 cancelamentos. A separação por perfis protege contra coincidências exatas nos nove campos, mas não garante que os clientes sejam independentes nem simula uma coorte futura. Os resultados de desenvolvimento ainda precisam de confirmação fora do treino.
+
+[Resumo dos cenários](reports/features_v1/resumo.csv) · [Resultados por dobra](reports/features_v1/dobras.csv) · [Partições](reports/features_v1/particoes_cv.csv) · [Ambiente e parâmetros](reports/features_v1/manifesto.json)
+
+
 
 ## 02 · O que distingue os clientes que cancelaram?
 
@@ -79,8 +96,8 @@ No treino houve **293 cancelamentos (15,54%)** e 1.593 clientes sem cancelamento
 |---|---|---|
 | 01 · Auditoria | O esquema é consistente e as partições são independentes por perfil? | Concluída |
 | 02 · EDA | Como utilização, reclamações e planos se associam ao churn? | Concluída |
-| 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Notebook publicado |
-| 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Planejada |
+| 03 · Atributos | Quanto os atributos derivados e os campos suspeitos mudam o desempenho? | Concluída |
+| 04 · Modelagem | Como os três algoritmos se comparam nas mesmas dobras? | Notebook publicado |
 | 05 · Calibração e retenção | Quais probabilidades e regras de priorização usar? | Planejada |
 | 06 · Avaliação | Qual é o desempenho fora do desenvolvimento e sua incerteza? | Planejada |
 
